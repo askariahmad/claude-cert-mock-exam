@@ -1,0 +1,135 @@
+{
+  "totalRawExtracted": 863,
+  "totalUniqueRetained": 810,
+  "duplicatesRemoved": 53,
+  "errataPatchesApplied": 2,
+  "quarantinedCount": 0,
+  "sourceBreakdown": [
+    {
+      "sourceSet": "CCAR-F Practice Test 1",
+      "certId": "CCAR-F",
+      "extracted": 60,
+      "retained": 60,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCAR-F Practice Test 2",
+      "certId": "CCAR-F",
+      "extracted": 60,
+      "retained": 60,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCAR-F Practice Exam Set A",
+      "certId": "CCAR-F",
+      "extracted": 60,
+      "retained": 60,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCAR-F Practice Exam Set B",
+      "certId": "CCAR-F",
+      "extracted": 60,
+      "retained": 60,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCAR-F Practical Test (EN)",
+      "certId": "CCAR-F",
+      "extracted": 60,
+      "retained": 60,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCAR-F 60 Domain Questions",
+      "certId": "CCAR-F",
+      "extracted": 60,
+      "retained": 60,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCAR-F 49 Commonly Asked",
+      "certId": "CCAR-F",
+      "extracted": 49,
+      "retained": 49,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCAR-F Prep Guide 22-Item Exam",
+      "certId": "CCAR-F",
+      "extracted": 22,
+      "retained": 22,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCAR-F Official Exam Guide Samples",
+      "certId": "CCAR-F",
+      "extracted": 12,
+      "retained": 12,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCAR-F Extended Guide Practice Bank",
+      "certId": "CCAR-F",
+      "extracted": 76,
+      "retained": 23,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCDV-F Practice Test 1",
+      "certId": "CCDV-F",
+      "extracted": 53,
+      "retained": 53,
+      "multiCount": 11
+    },
+    {
+      "sourceSet": "CCDV-F Practice Test 2",
+      "certId": "CCDV-F",
+      "extracted": 53,
+      "retained": 53,
+      "multiCount": 11
+    },
+    {
+      "sourceSet": "CCDV-F Sample Test Questions",
+      "certId": "CCDV-F",
+      "extracted": 53,
+      "retained": 53,
+      "multiCount": 8
+    },
+    {
+      "sourceSet": "CCDV-F Practice Exam Set A",
+      "certId": "CCDV-F",
+      "extracted": 53,
+      "retained": 53,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCDV-F Practice Exam Set B",
+      "certId": "CCDV-F",
+      "extracted": 53,
+      "retained": 53,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCDV-F Practice Questions Oct 2026",
+      "certId": "CCDV-F",
+      "extracted": 50,
+      "retained": 50,
+      "multiCount": 0
+    },
+    {
+      "sourceSet": "CCDV-F Prep Guide 26-Item Bank",
+      "certId": "CCDV-F",
+      "extracted": 26,
+      "retained": 26,
+      "multiCount": 2
+    },
+    {
+      "sourceSet": "CCDV-F Official Exam Guide Samples",
+      "certId": "CCDV-F",
+      "extracted": 3,
+      "retained": 3,
+      "multiCount": 0
+    }
+  ]
+}

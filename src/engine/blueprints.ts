@@ -1,0 +1,251 @@
+import type { CertId, ExamBlueprint } from '../types/exam.ts';
+
+export const CCAR_F_BLUEPRINT: ExamBlueprint = {
+  certId: 'CCAR-F',
+  title: 'Claude Certified Architect – Foundations',
+  shortTitle: 'CCAR-F',
+  version: 'v1.0 (July 2026)',
+  totalItems: 60,
+  timeLimitMinutes: 120,
+  minScale: 100,
+  maxScale: 1000,
+  passingScaledScore: 720,
+  passingRawPctReference: 0.72,
+  scenariosPerExam: 4,
+  domains: [
+    {
+      id: 'D1',
+      code: 'Domain 1',
+      name: 'Agentic Architecture & Orchestration',
+      weightPct: 27,
+      targetItemCount: 16,
+      subskills: [
+        { id: '1.1', name: 'Agentic Loops & stop_reason Control', weightPct: 4.5 },
+        { id: '1.2', name: 'Multi-Agent Coordinator-Subagent Orchestration', weightPct: 4.5 },
+        { id: '1.3', name: 'Subagent Calls, Context Passing & Spawning', weightPct: 4.0 },
+        { id: '1.4', name: 'Workflow Enforcement & Handoff Patterns', weightPct: 3.5 },
+        { id: '1.5', name: 'Agent SDK Hooks & Data Normalization', weightPct: 3.5 },
+        { id: '1.6', name: 'Task Decomposition Strategies', weightPct: 3.5 },
+        { id: '1.7', name: 'Session State, Resuming & Forking', weightPct: 3.5 },
+      ],
+    },
+    {
+      id: 'D2',
+      code: 'Domain 2',
+      name: 'Tool Design & MCP Integration',
+      weightPct: 18,
+      targetItemCount: 11,
+      subskills: [
+        { id: '2.1', name: 'Tool Interfaces & Routing Descriptions', weightPct: 4.0 },
+        { id: '2.2', name: 'Structured Error Responses (isError)', weightPct: 3.5 },
+        { id: '2.3', name: 'Tool Allocation & tool_choice Configuration', weightPct: 3.5 },
+        { id: '2.4', name: 'MCP Server Integration (.mcp.json & Scopes)', weightPct: 3.5 },
+        { id: '2.5', name: 'Built-in Tools (Read, Write, Edit, Grep, Glob, Bash)', weightPct: 3.5 },
+      ],
+    },
+    {
+      id: 'D3',
+      code: 'Domain 3',
+      name: 'Claude Code Configuration & Workflows',
+      weightPct: 20,
+      targetItemCount: 12,
+      subskills: [
+        { id: '3.1', name: 'CLAUDE.md Hierarchy, Scope & Imports', weightPct: 3.5 },
+        { id: '3.2', name: 'Custom Slash Commands & Skills', weightPct: 3.5 },
+        { id: '3.3', name: 'Path-Specific Rules (.claude/rules/)', weightPct: 3.0 },
+        { id: '3.4', name: 'Plan Mode vs. Direct Execution', weightPct: 3.5 },
+        { id: '3.5', name: 'Iterative Refinement & Interview Pattern', weightPct: 3.0 },
+        { id: '3.6', name: 'CI/CD Pipeline Integration (-p, Isolation, Batches)', weightPct: 3.5 },
+      ],
+    },
+    {
+      id: 'D4',
+      code: 'Domain 4',
+      name: 'Prompt Engineering & Structured Output',
+      weightPct: 20,
+      targetItemCount: 12,
+      subskills: [
+        { id: '4.1', name: 'Explicit Categorical Criteria & Alert Fatigue', weightPct: 3.5 },
+        { id: '4.2', name: 'Few-Shot Prompting (2–4 Examples)', weightPct: 3.5 },
+        { id: '4.3', name: 'Structured Output via tool_use & JSON Schema', weightPct: 3.5 },
+        { id: '4.4', name: 'Validation, Retries & Self-Correction Loops', weightPct: 3.5 },
+        { id: '4.5', name: 'Message Batches API Strategy', weightPct: 3.0 },
+        { id: '4.6', name: 'Multi-Instance & Multi-Pass Review', weightPct: 3.0 },
+      ],
+    },
+    {
+      id: 'D5',
+      code: 'Domain 5',
+      name: 'Context Management & Reliability',
+      weightPct: 15,
+      targetItemCount: 9,
+      subskills: [
+        { id: '5.1', name: 'Case Facts Blocks, Trimming & Lost-in-the-Middle', weightPct: 3.0 },
+        { id: '5.2', name: 'Escalation Triggers & Ambiguity Resolution', weightPct: 3.0 },
+        { id: '5.3', name: 'Error Propagation & Coverage Annotations', weightPct: 2.5 },
+        { id: '5.4', name: 'Scratchpad Files, /compact & Crash Recovery', weightPct: 2.5 },
+        { id: '5.5', name: 'Human Oversight & Stratified Confidence Calibration', weightPct: 2.0 },
+        { id: '5.6', name: 'Data Provenance & Conflicting Statistics', weightPct: 2.0 },
+      ],
+    },
+  ],
+  scenarios: [
+    {
+      id: 'S1',
+      code: 'Scenario 1',
+      title: 'Customer Support Resolution Agent',
+      summary: 'Multi-tool support workflows, programmatic hooks, escalation triggers, and context preservation.',
+    },
+    {
+      id: 'S2',
+      code: 'Scenario 2',
+      title: 'Code Generation with Claude Code',
+      summary: 'CLAUDE.md hierarchy, path-scoped rules, custom skills, plan mode vs. direct execution, and TDD.',
+    },
+    {
+      id: 'S3',
+      code: 'Scenario 3',
+      title: 'Multi-Agent Research System',
+      summary: 'Hub-and-spoke coordinator delegation, context isolation, structured errors, and provenance.',
+    },
+    {
+      id: 'S4',
+      code: 'Scenario 4',
+      title: 'Developer Productivity with Claude',
+      summary: 'Tool distribution (4–5 per agent), built-in tool selection, MCP config, and incremental exploration.',
+    },
+    {
+      id: 'S5',
+      code: 'Scenario 5',
+      title: 'Claude Code for Continuous Integration',
+      summary: 'Non-interactive -p runs, JSON schema flags, review session isolation, and batch vs. sync CI checks.',
+    },
+    {
+      id: 'S6',
+      code: 'Scenario 6',
+      title: 'Structured Data Extraction',
+      summary: 'Strict JSON schemas, semantic validation loops, retry feedback, and stratified human review.',
+    },
+  ],
+};
+
+export const CCDV_F_BLUEPRINT: ExamBlueprint = {
+  certId: 'CCDV-F',
+  title: 'Claude Certified Developer – Foundations',
+  shortTitle: 'CCDV-F',
+  version: 'v1.0 (July 2026)',
+  totalItems: 53,
+  timeLimitMinutes: 120,
+  minScale: 100,
+  maxScale: 1000,
+  passingScaledScore: 720,
+  passingRawPctReference: 0.72,
+  domains: [
+    {
+      id: 'D1',
+      code: 'Domain 1',
+      name: 'Agents and Workflows',
+      weightPct: 14.7,
+      targetItemCount: 8,
+      subskills: [
+        { id: '1.1', name: 'Agent Construction', weightPct: 5.3 },
+        { id: '1.2', name: 'Agent Patterns and Frameworks', weightPct: 4.9 },
+        { id: '1.3', name: 'Agent Architecture', weightPct: 4.5 },
+      ],
+    },
+    {
+      id: 'D2',
+      code: 'Domain 2',
+      name: 'Applications and Integration',
+      weightPct: 33.1,
+      targetItemCount: 18,
+      subskills: [
+        { id: '2.1', name: 'Claude Application Design', weightPct: 8.6 },
+        { id: '2.2', name: 'Software Engineering Foundations', weightPct: 7.4 },
+        { id: '2.3', name: 'Claude API Mechanics', weightPct: 6.8 },
+        { id: '2.4', name: 'Configuration Management', weightPct: 4.1 },
+        { id: '2.5', name: 'Understanding Requirements', weightPct: 3.4 },
+        { id: '2.6', name: 'Systems Life Cycle', weightPct: 2.8 },
+      ],
+    },
+    {
+      id: 'D3',
+      code: 'Domain 3',
+      name: 'Claude Code',
+      weightPct: 3.1,
+      targetItemCount: 2,
+      subskills: [
+        { id: '3.1', name: 'Claude Code Operation', weightPct: 3.1 },
+      ],
+    },
+    {
+      id: 'D4',
+      code: 'Domain 4',
+      name: 'Eval, Testing, and Debugging',
+      weightPct: 2.6,
+      targetItemCount: 1,
+      subskills: [
+        { id: '4.1', name: 'Debugging and Error Handling', weightPct: 2.6 },
+      ],
+    },
+    {
+      id: 'D5',
+      code: 'Domain 5',
+      name: 'Model Selection and Optimization',
+      weightPct: 16.8,
+      targetItemCount: 9,
+      subskills: [
+        { id: '5.1', name: 'Technical Fundamentals', weightPct: 6.1 },
+        { id: '5.2', name: 'LLM Fundamentals', weightPct: 5.2 },
+        { id: '5.3', name: 'Cost and Token Management', weightPct: 2.8 },
+        { id: '5.4', name: 'Model Selection and Trade-offs', weightPct: 2.7 },
+      ],
+    },
+    {
+      id: 'D6',
+      code: 'Domain 6',
+      name: 'Prompt and Context Engineering',
+      weightPct: 11.0,
+      targetItemCount: 6,
+      subskills: [
+        { id: '6.1', name: 'Prompt Engineering', weightPct: 4.6 },
+        { id: '6.2', name: 'Context Engineering', weightPct: 3.8 },
+        { id: '6.3', name: 'Output Handling', weightPct: 2.6 },
+      ],
+    },
+    {
+      id: 'D7',
+      code: 'Domain 7',
+      name: 'Security and Safety',
+      weightPct: 8.1,
+      targetItemCount: 4,
+      subskills: [
+        { id: '7.1', name: 'AI Application Security', weightPct: 3.2 },
+        { id: '7.2', name: 'Guardrails and Safe Deployment', weightPct: 2.3 },
+        { id: '7.3', name: 'Identity, Secrets, and Key Management', weightPct: 1.6 },
+        { id: '7.4', name: 'Claude Hooks', weightPct: 1.0 },
+      ],
+    },
+    {
+      id: 'D8',
+      code: 'Domain 8',
+      name: 'Tools and MCPs',
+      weightPct: 10.6,
+      targetItemCount: 5,
+      subskills: [
+        { id: '8.1', name: 'Tool Implementation', weightPct: 4.4 },
+        { id: '8.2', name: 'Agentic Customization', weightPct: 4.1 },
+        { id: '8.3', name: 'MCP Server Development', weightPct: 2.1 },
+      ],
+    },
+  ],
+};
+
+export const BLUEPRINTS: Record<CertId, ExamBlueprint> = {
+  'CCAR-F': CCAR_F_BLUEPRINT,
+  'CCDV-F': CCDV_F_BLUEPRINT,
+};
+
+export function getBlueprint(certId: CertId): ExamBlueprint {
+  return BLUEPRINTS[certId];
+}
