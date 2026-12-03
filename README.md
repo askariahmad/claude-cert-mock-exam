@@ -1,80 +1,71 @@
 # Claude Certification Mock Exam (`CCAR-F` & `CCDV-F`)
 
-A client-side practice and simulation workbench for **Anthropic's Claude Certified Architect – Foundations (`CCAR-F`)** and **Claude Certified Developer – Foundations (`CCDV-F`)** certifications, modeled on official Pearson VUE scoring and blueprint rules.
+A practice and exam-simulation app for candidates preparing for **Anthropic's Claude Certified Architect – Foundations (`CCAR-F`)** and **Claude Certified Developer – Foundations (`CCDV-F`)** certifications.
+
+It simulates the timing, question formats, domain weights, and **100–1,000 scaled scoring** of the real Pearson VUE exams using **893** practice questions across **17** exam sets.
 
 ---
 
-## Key Features
+## Which Certification Track Should I Choose?
 
-- **Two Certification Tracks**:
-  - **`CCAR-F` (Architect)**: 60 items per official mock, 120-minute timer, 5 weighted domains (`D1`–`D5`), and 4-of-6 architectural scenario selection.
-  - **`CCDV-F` (Developer)**: 53 items per official mock, 120-minute timer, 8 weighted domains (`D1`–`D8`), including **Select-TWO** multi-response items.
-- **Official Scaled Scoring Engine (`100–1,000`, Cut Score `720`)**:
-  - Criterion-referenced piecewise-linear scaled score anchored at `720 PASS`.
-  - Pass/Fail determined strictly by total scaled score (domain percentages are diagnostic).
-  - Strict **all-or-nothing** grading on multi-response (`Select TWO`) items with zero partial credit.
-  - Zero penalty for unanswered items.
-- **Bias-Free Shuffling & Dynamic Rationale Resolution**:
-  - Deterministic Mulberry32 PRNG option shuffling eliminates fixed answer-letter bias.
-  - Option references inside explanations (`{{OPT:<optionId>}}`) resolve dynamically to the live `A`–`E` order shown on screen.
-- **Exam & Study Modes**:
-  - **Proctored Mode**: Timed 120-minute simulation, flag-for-review, 5-column item navigator, and submission review dialog.
-  - **Study Mode**: Immediate per-item answer checking with full distractor and architectural explanations.
-  - **Keyboard Shortcuts**: `1`–`5` to select options, `F` to flag, `ArrowLeft` / `ArrowRight` to navigate.
-- **Domain Skill Radar & Analytics**:
-  - Interactive **Domain Skill Radar Chart** in both the **Readiness Snapshot** and **Analytics** page, color-coded by mastery band (`Strong >= 80%`, `Near Cut 72–79%`, `Needs Review < 72%`) with a dashed `72%` threshold ring.
-  - Local persistence (`localStorage`) with **Export JSON** and **Import JSON** progress backup.
-- **Responsive & Accessible UI**:
-  - Mobile-friendly layouts with `44px` touch targets, Light/Dark/System theme switching, native `<dialog>` and `popover` primitives, and `prefers-reduced-motion` / `forced-colors` support.
+| Track | Who It Is For | Exam Length | Time Limit | Passing Score | Question Types |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Architect (`CCAR-F`)** | Solutions architects & engineers designing multi-agent systems, tool contracts, and Claude Code workflows | 60 questions | 120 minutes | **720 / 1,000** | Single-choice across 5 domains (`D1`–`D5`) and 4 of 6 real-world scenarios |
+| **Developer (`CCDV-F`)** | Application developers building with the Claude API, SDKs, MCP servers, caching, and evals | 53 questions | 120 minutes | **720 / 1,000** | Single-choice + **Select-TWO** multi-response across 8 domains (`D1`–`D8`) |
 
 ---
 
-## Question Corpus
+## How Scoring Works (Just Like the Real Exam)
 
-All unique questions are stored in a single unified glossary at `src/data/questions-glossary.json` (**893** unique items) paired with **17** published exam presets in `src/data/presets.json`.
-
----
-
-## Project Structure
-
-```text
-claude-cert-mock-exam/
-├── scripts/ingest/          # PDF & HTML ingestion, normalization, and errata patching
-├── src/
-│   ├── components/          # Hub, Runner, Briefing, ScoreReport, Analytics, RadarChart, Reference
-│   ├── data/                # questions-glossary.json, presets.json, ingestion-report.json
-│   ├── engine/              # blueprints.ts, composer.ts, scoring.ts, storage.ts
-│   ├── styles/              # tokens.css, app.css
-│   └── types/               # exam.ts
-├── tests/                   # Vitest suites (ingest, scoring, composer)
-├── DESIGN.md                # Multi-view design contract
-├── package.json
-└── vite.config.ts
-```
+- **100–1,000 Scaled Score**: Your raw performance is converted to the official `100–1,000` scale with **720** as the passing cut score.
+- **Total Score Determines Pass/Fail**: A single weak domain does not automatically fail you if your overall scaled score reaches **720 or higher**.
+- **All-or-Nothing Select-TWO**: On `CCDV-F` questions that ask you to select two answers, you must get **both** right to earn credit (no partial credit).
+- **No Penalty for Guessing**: Unanswered questions score 0, so never leave a question blank before submitting.
+- **No Memorized Answer-Letter Bias**: Answer choices (`A`–`E`) are shuffled on each attempt, and explanations automatically update their letter references to match what is on your screen.
 
 ---
 
-## Getting Started
+## How to Use the App
 
-### Prerequisites
-- **Node.js** 20+ (`npm`)
+### 1. Pick a Mode in the Exam Hub
+- **Blueprint-Weighted Mock**: Simulates a full official exam (`60` or `53` questions) balanced across all domain weights. For `CCAR-F`, you can pick which 4 of the 6 official scenarios to include.
+- **Domain-Targeted Drill**: Focus on specific domains where your score is below 72%.
+- **Select-TWO / Missed Questions Review**: Re-practice every question you missed in earlier attempts until you master them.
+- **Published Practice Forms**: Take any of the **17** included practice tests individually.
 
-### Install & Run Locally
+### 2. Choose Proctored Mode or Study Mode
+- **Proctored Mode**: Simulates real exam conditions with a 120-minute countdown timer, question flagging, and a final review screen before grading.
+- **Study Mode**: Lets you click **Check Answer** on any question to immediately see the correct answer, why each distractor is wrong, and the architectural reasoning.
+
+### 3. Keyboard Shortcuts During an Exam
+- **`1`–`5`**: Select or toggle options `A`–`E`
+- **`F`**: Flag or unflag the current question for review
+- **`Left` / `Right` Arrow**: Move to the previous or next question
+
+### 4. Track Weak Domains with the Skill Radar Chart
+- The **Readiness Snapshot** on the home screen shows your latest scaled score and a color-coded **Domain Skill Radar Chart** highlighting your weakest domain (**Focus area**).
+- Click the radar chart (or **Analytics**) to view your larger cumulative domain breakdown:
+  - **Green (`>= 80%`)**: Strong
+  - **Amber (`72–79%`)**: Near Cut
+  - **Red (`< 72%`)**: Needs Review
+- Use **Export JSON** and **Import JSON** on the Analytics page to back up or move your study history between browsers.
+
+---
+
+## Official Exam-Day & Retake Policies (Reference)
+
+- **Validity**: Credentials are valid for **12 months** (with free, non-proctored renewal assessments).
+- **Retake Cooldowns**: If you do not pass, waiting periods are **14 days** after the 1st attempt, **30 days** after the 2nd, and **90 days** after the 3rd (maximum **4 attempts** per rolling 12-month period).
+
+---
+
+## Running Locally
+
+Requires **Node.js 20+**:
 
 ```powershell
 npm.cmd install
 npm.cmd run dev
 ```
 
-Open the local URL printed by Vite (typically `http://localhost:5173/`).
-
-### Available Scripts
-
-| Command | Description |
-| :--- | :--- |
-| `npm.cmd run dev` | Start Vite development server |
-| `npm.cmd run build` | Typecheck (`tsc -b`) and build production bundle into `dist/` |
-| `npm.cmd run preview` | Preview the production build locally |
-| `npm.cmd test` | Run Vitest unit tests (`tests/*.test.ts`) |
-| `npm.cmd run typecheck` | Run TypeScript typechecking (`tsc --noEmit`) |
-| `npm.cmd run ingest` | Re-run source ingestion pipeline |
+Then open the local URL shown in your terminal (typically `http://localhost:5173/`).
