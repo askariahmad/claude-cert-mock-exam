@@ -52,6 +52,33 @@ It simulates the timing, question formats, domain weights, and **100–1,000 sca
 
 ---
 
+## Question Bank Breakdown (**893** Total Questions)
+
+### `CCAR-F` — Claude Certified Architect – Foundations (**466** questions)
+
+| Domain | Topic | Questions |
+| :--- | :--- | ---: |
+| `D1` | Agentic Architecture & Orchestration | 208 |
+| `D2` | Tool Design & MCP Integration | 81 |
+| `D3` | Claude Code Configuration & Workflows | 65 |
+| `D4` | Prompt Engineering & Structured Output | 63 |
+| `D5` | Context Management & Reliability | 49 |
+
+### `CCDV-F` — Claude Certified Developer – Foundations (**427** questions)
+
+| Domain | Topic | Questions |
+| :--- | :--- | ---: |
+| `D1` | Agents and Workflows | 95 |
+| `D2` | Applications and Integration | 119 |
+| `D3` | Claude Code | 22 |
+| `D4` | Eval, Testing, and Debugging | 17 |
+| `D5` | Model Selection and Optimization | 62 |
+| `D6` | Prompt and Context Engineering | 38 |
+| `D7` | Security and Safety | 37 |
+| `D8` | Tools and MCPs | 37 |
+
+---
+
 ## Official Exam-Day & Retake Policies (Reference)
 
 - **Validity**: Credentials are valid for **12 months** (with free, non-proctored renewal assessments).
